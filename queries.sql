@@ -23,7 +23,7 @@ SELECT SUM(stock) AS total_stock FROM Books;
 --Find the details of the most expensive book.
 SELECT MAX(price) AS  Expensive_book FROM Books;
 
---Show all the customers who ordered more than 1 quantity of a book.
+--Show all the customers who ordered more than 8 quantity of a book.
 SELECT * FROM Orders
 WHERE quantity>8;
 
@@ -35,8 +35,9 @@ WHERE total_amount>20;
 SELECT DISTINCT genre FROM Books;
 
 --Find the book with the lowest stock.
-SELECT MIN(stock) AS Min_stock FROM Books;
 SELECT * FROM Books ORDER BY stock LIMIT 1;
+
+--Calculate the total revenue genreated from all orders.
 SELECT SUM(total_amount) AS revenue FROM Orders; 
 
 --Advanced queries
@@ -65,11 +66,7 @@ GROUP BY o.customer_id,c.name
 HAVING COUNT(order_id)>=2;
 
 --Show the top 3 most expensive books of 'fantasy' genre.
-SELECT book_id, COUNT(order_id) AS order_count
-FROM  Orders
-GROUP BY book_id
-ORDER BY order_count DESC LIMIT 1;
-SELECT FROM Books
+SELECT * FROM Books
 WHERE genre='Fantasy'
 ORDER BY price DESC LIMIT 3;
 
